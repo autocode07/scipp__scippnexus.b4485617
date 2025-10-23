@@ -33,6 +33,15 @@ class DimensionedArray(Protocol):
     @property
     def values(self):
         """Multi-dimensional array of values"""
+        if self.dtype == sc.DType.string:
+            try:
+                return self._dataset.asstr()[:]
+            except UnicodeDecodeError as e:
+                strings = self._dataset.asstr(encoding='latin-1')[:]
+                _warn_latin1_decode(self._dataset, strings, str(e))
+                return strings
+        else:
+            return self._dataset[:]
 
     @property
     def unit(self):
