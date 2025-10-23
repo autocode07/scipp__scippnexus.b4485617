@@ -258,15 +258,6 @@ class Field:
         return _make(self._dataset.parent)
 
     @property
-    def ndim(self) -> int:
-        """Total number of dimensions in the dataset.
-
-        See the shape property for potential differences to the value returned by the
-        underlying h5py.Dataset.ndim.
-        """
-        return len(self.shape)
-
-    @property
     def shape(self) -> List[int]:
         """Shape of the field.
 
