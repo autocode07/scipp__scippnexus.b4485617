@@ -103,7 +103,7 @@ class _EventField:
         return event_data.fold(dim='event_id', sizes=grouping.sizes)
 
 
-class NXdetector(NXobject):
+class NXdetector():
     """A detector or detector bank providing an array of values or events.
 
     If the detector stores event data then the 'detector_number' field (if present)
