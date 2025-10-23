@@ -36,7 +36,7 @@ def convert_time_to_datetime64(
         unit = sc.units.ns
     else:
         # determine more precise unit
-        ratio = sc.scalar(1.0, unit=start.unit) / sc.scalar(
+        ratio = sc.scalar(1.0, unit=start.unit) * sc.scalar(
             1.0, unit=raw_times.unit).to(unit=start.unit)
         unit = start.unit if ratio.value < 1.0 else raw_times.unit
 
