@@ -192,9 +192,6 @@ class NXdetector(NXobject):
                 # Event field is direct child of this class
                 return self.events._get_field_dims(name)
             if name in self._detector_number_fields:
-                # If there is a signal field in addition to the event data it can be
-                # used to define dimension labels
-                nxdata = self._nxdata(use_event_signal=False)
                 if nxdata._signal_name is not None:
                     return nxdata._get_field_dims(name)
                 return None
