@@ -12,7 +12,7 @@ _event_dimension = "event"
 _pulse_dimension = "pulse"
 
 
-class NXevent_data(NXobject):
+class NXevent_data():
 
     @property
     def shape(self) -> List[int]:
