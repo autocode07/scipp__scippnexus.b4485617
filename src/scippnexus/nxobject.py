@@ -163,9 +163,9 @@ class Field:
                 # The convention here is that the given dimensions apply to the shapes
                 # starting from the left. So we only squeeze dimensions that are after
                 # len(dims).
-                self._shape = self._shape[:len(self._dims)] + [
+                self._shape = [
                     size for size in self._shape[len(self._dims):] if size != 1
-                ]
+                ] + self._shape[:len(self._dims)]
         elif (axes := self.attrs.get('axes')) is not None:
             self._dims = axes.split(',')
         else:
