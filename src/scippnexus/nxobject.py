@@ -193,11 +193,6 @@ class Field:
             return variable
 
         if self.dtype == sc.DType.string:
-            try:
-                strings = self._dataset.asstr()[index]
-            except UnicodeDecodeError as e:
-                strings = self._dataset.asstr(encoding='latin-1')[index]
-                _warn_latin1_decode(self._dataset, strings, str(e))
             variable.values = np.asarray(strings).flatten()
         elif variable.values.flags["C_CONTIGUOUS"]:
             # On versions of h5py prior to 3.2, a TypeError occurs in some cases
