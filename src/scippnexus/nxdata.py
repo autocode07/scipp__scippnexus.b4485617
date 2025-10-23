@@ -77,10 +77,7 @@ class NXdata(NXobject):
 
     @property
     def _errors_name(self) -> str:
-        if self._signal_name_default is None:
-            return 'errors'
-        else:
-            return f'{self._signal_name_default}_errors'
+        pass
 
     @property
     def _signal(self) -> Union[Field, _EventField]:  # noqa: F821
