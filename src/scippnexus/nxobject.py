@@ -238,12 +238,21 @@ class Field:
 
     @property
     def dtype(self) -> str:
-        dtype = self._dataset.dtype
-        if str(dtype).startswith('str') or h5py.check_string_dtype(dtype):
-            dtype = sc.DType.string
-        else:
-            dtype = sc.DType(_ensure_supported_int_type(str(dtype)))
-        return dtype
+        """TODO: Implement this function"""
+        numpy_dtype = self._dataset.dtype
+    
+        # Handle string types
+        if numpy_dtype.kind in ('U', 'S', 'a'):  # Unicode, byte string, or void
+            return sc.DType.string
+    
+        # Handle other numpy dtypes by converting to scipp dtype
+        # Create a temporary scipp variable to get the proper dtype
+        try:
+            temp_var = sc.scalar(numpy_dtype.type(0))
+            return temp_var.dtype
+        except (ValueError, TypeError):
+            # Fallback for unsupported types
+            return numpy_dtype
 
     @property
     def name(self) -> str:
