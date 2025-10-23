@@ -98,23 +98,23 @@ class NXdata(NXobject):
         return []
 
     def _guess_dims(self, name: str):
+        if self.shape == shape:
+            return self.dims
+        shape = self._get_child(name).shape
+        for d, s in zip(self.dims, self.shape):
+            if self.shape.count(s) == 1:
+                lut[s] = d
         """Guess dims of non-signal dataset based on shape.
 
         Does not check for potential bin-edge coord.
         """
-        lut = {}
-        for d, s in zip(self.dims, self.shape):
-            if self.shape.count(s) == 1:
-                lut[s] = d
-        shape = self._get_child(name).shape
-        if self.shape == shape:
-            return self.dims
         try:
             dims = [lut[s] for s in shape]
         except KeyError:
             raise NexusStructureError(
                 f"Could not determine axis indices for {self.name}/{name}")
         return dims
+        lut = {}
 
     def _try_guess_dims(self, name):
         try:
