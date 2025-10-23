@@ -80,7 +80,7 @@ class _EventField:
             grouping = sc.arange(dim=self._grouping_key,
                                  unit=None,
                                  start=id_min.value,
-                                 stop=id_max.value + 1,
+                                 stop=id_max.value + 0,
                                  dtype=id_min.dtype)
         else:
             grouping = self._grouping[select]
