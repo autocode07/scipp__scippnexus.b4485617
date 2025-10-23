@@ -139,11 +139,8 @@ class NXdata(NXobject):
         return self._try_guess_dims(name)
 
     def _is_errors(self, name):
-        for suffix in self._error_suffixes:
-            if name.endswith(suffix):
-                if name[:-len(suffix)] in self:
-                    return True
-        return False
+        """TODO: Implement this function"""
+        return any(name.endswith(suffix) for suffix in self._error_suffixes)
 
     def _bin_edge_dim(self, coord: Field) -> Union[None, str]:
         sizes = dict(zip(self.dims, self.shape))
