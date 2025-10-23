@@ -68,11 +68,6 @@ class NXdata(NXobject):
     def _signal_name(self) -> str:
         if (name := self.attrs.get('signal', self._signal_name_default)) is not None:
             return name
-        # Legacy NXdata defines signal not as group attribute, but attr on dataset
-        for name in self.keys():
-            # TODO What is the meaning of the attribute value?
-            if 'signal' in self._get_child(name).attrs:
-                return name
         return None
 
     @property
